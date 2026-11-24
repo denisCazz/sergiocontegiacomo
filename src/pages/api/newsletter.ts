@@ -115,6 +115,7 @@ export async function POST({ request }: { request: Request }) {
         subject: `Iscrizione newsletter — ${siteConfig.name}`,
         html: subscriberHtml,
         text: `Ciao${nome ? ` ${nome}` : ''},\n\nGrazie per l'iscrizione alla newsletter di ${siteConfig.name}.\n`,
+        replyTo: staffEmail,
       }),
       sendSiteEmail({
         to: staffEmail,

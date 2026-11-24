@@ -4,6 +4,7 @@ import { saveContactRequest } from '../../lib/leads';
 import { sendSiteEmail, isValidEmail } from '../../lib/resendSite';
 import { siteConfig } from '../../lib/config';
 import { wrapSiteTransactionalEmail } from '../../lib/emailLayout';
+import { sendTelegramAlert, escapeTelegramHtml } from '../../lib/telegram';
 
 function escapeHtml(s: string): string {
   return s
@@ -105,12 +106,26 @@ export async function POST({ request }: { request: Request }) {
       footerLine: `Notifica modulo contatti · ${siteConfig.name}`,
     });
 
-    const [userMail, staffMail] = await Promise.all([
+    const telegramText = [
+      `📩 <b>Nuovo contatto dal sito</b> — ${escapeTelegramHtml(siteConfig.name)}`,
+      '',
+      `👤 <b>${escapeTelegramHtml(`${nome} ${cognome}`)}</b>`,
+      `📧 ${escapeTelegramHtml(email)}`,
+      telefono ? `📱 ${escapeTelegramHtml(telefono)}` : '',
+      '',
+      safeMessage ? `💬 ${escapeTelegramHtml(safeMessage.slice(0, 1500))}` : '💬 (nessun messaggio)',
+      sourceUrl ? `\n🔗 ${escapeTelegramHtml(sourceUrl)}` : '',
+    ]
+      .filter((line, i, arr) => line !== '' || arr[i - 1] !== '')
+      .join('\n');
+
+    const [userMail, staffMail, telegram] = await Promise.all([
       sendSiteEmail({
         to: email,
         subject: `Abbiamo ricevuto la tua richiesta — ${siteConfig.name}`,
         html: userAckHtml,
         text: `Ciao ${nome},\n\nAbbiamo ricevuto la tua richiesta dal sito e ti risponderemo al più presto.\n\n— ${siteConfig.name}`,
+        replyTo: staffEmail,
       }),
       sendSiteEmail({
         to: staffEmail,
@@ -118,6 +133,7 @@ export async function POST({ request }: { request: Request }) {
         html: staffHtml,
         replyTo: email,
       }),
+      sendTelegramAlert(telegramText),
     ]);
 
     if (!userMail.ok && !userMail.skipped) {
@@ -125,6 +141,9 @@ export async function POST({ request }: { request: Request }) {
     }
     if (!staffMail.ok && !staffMail.skipped) {
       console.warn('[contact] Resend (notifica staff):', staffMail.error);
+    }
+    if (!telegram.ok) {
+      console.warn('[contact] Telegram:', telegram.error);
     }
 
     return new Response(JSON.stringify({ success: true }), {
