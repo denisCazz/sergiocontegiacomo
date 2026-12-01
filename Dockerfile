@@ -7,6 +7,13 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Variabili PUBLIC_* inlined da Astro in build: Coolify le passa come build args
+ARG PUBLIC_GA_MEASUREMENT_ID
+ARG PUBLIC_SITE_URL
+ARG PUBLIC_EVENT_EMAIL
+ENV PUBLIC_GA_MEASUREMENT_ID=$PUBLIC_GA_MEASUREMENT_ID \
+    PUBLIC_SITE_URL=$PUBLIC_SITE_URL \
+    PUBLIC_EVENT_EMAIL=$PUBLIC_EVENT_EMAIL
 ENV ASTRO_TELEMETRY_DISABLED=1
 RUN npm run build
 

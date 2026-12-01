@@ -1,4 +1,4 @@
-﻿---
+---
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -286,8 +286,8 @@ const defaultKeywords = 'consulente patrimoniale Bra, coach finanziario Piemonte
     <script is:inline>
       (() => {
         function trackEvent(name, params) {
-          if (!window.__cookieAnalyticsAllowed) return;
-          if (typeof window.gtag === 'function') {
+          // GA solo con consenso; Umami (cookieless) sempre
+          if (window.__cookieAnalyticsAllowed && typeof window.gtag === 'function') {
             window.gtag('event', name, params || {});
           }
           if (window.umami && typeof window.umami.track === 'function') {

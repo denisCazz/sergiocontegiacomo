@@ -1,4 +1,4 @@
-﻿// Production URL - always use this for canonical URLs and SEO tags
+// Production URL - always use this for canonical URLs and SEO tags
 const productionUrl = 'https://www.sergiocontegiacomo.it';
 
 function normalizeHttpsUrl(value: unknown): string | undefined {
@@ -23,6 +23,9 @@ export const siteConfig = {
   contactEmail: 'info@sergiocontegiacomo.it',
   phone: '0172 44191',
   mobilePhone: '333 987 7939',
+  // WhatsApp sul cellulare (formato internazionale senza +)
+  whatsappNumber: '393339877939',
+  whatsappMessage: 'Buongiorno Sergio, ho visitato il sito e vorrei fissare una call conoscitiva.',
   address: 'Piazza Roma 39 - 12042 Bra (CN)',
   googlePlaceId: 'ChIJxd24-3Sr0hIRmTjD_4K4nEg',
   mapsDirectionsUrl: 'https://www.google.com/maps/dir//Piazza+Roma,+39,+12042+Bra+CN',

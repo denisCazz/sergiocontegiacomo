@@ -21,7 +21,7 @@ const hasAnalytics = Boolean(gaMeasurementId || umamiWebsiteId);
     </h2>
     <p id="cookie-consent-desc" class="mt-2 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
       Usiamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso attiviamo anche strumenti
-      statistici (Google Analytics e Umami) per migliorare l’esperienza.
+      statistici (Google Analytics) per migliorare l’esperienza. Le statistiche anonime senza cookie (Umami) sono sempre attive.
       <a href="/cookie" class="text-brand-primary underline underline-offset-2 hover:text-brand-light">Cookie Policy</a>
       ·
       <a href="/privacy" class="text-brand-primary underline underline-offset-2 hover:text-brand-light">Privacy</a>
@@ -41,7 +41,7 @@ const hasAnalytics = Boolean(gaMeasurementId || umamiWebsiteId);
           <span class="text-sm">
             <span class="font-medium text-neutral-900 dark:text-white">Statistici</span>
             <span class="block text-neutral-500 dark:text-neutral-400">
-              Google Analytics{gaMeasurementId ? '' : ' (non configurato)'} e Umami — dati aggregati, IP anonimizzato su GA.
+              Google Analytics{gaMeasurementId ? '' : ' (non configurato)'} — dati aggregati, IP anonimizzato. Umami (anonimo, senza cookie) è sempre attivo.
             </span>
           </span>
         </label>
@@ -150,10 +150,13 @@ const hasAnalytics = Boolean(gaMeasurementId || umamiWebsiteId);
       document.head.appendChild(s);
     }
 
+    // Umami è cookieless e non raccoglie dati personali: si carica sempre,
+    // così le conversioni vengono misurate anche senza consenso ai cookie.
+    loadUmami();
+
     function applyConsent(consent) {
       if (consent && consent.analytics) {
         loadGoogleAnalytics();
-        loadUmami();
       }
       window.__cookieAnalyticsAllowed = Boolean(consent && consent.analytics);
     }
