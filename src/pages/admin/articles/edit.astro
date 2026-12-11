@@ -277,9 +277,11 @@ import AdminLayout from '../../../layouts/AdminLayout.astro';
     const slugInput = document.getElementById('slug') as HTMLInputElement;
 
     titleInput?.addEventListener('input', () => {
-      // Only auto-update slug if it's empty or looks like a generated slug
-      if (!slugInput.value || slugInput.value === titleInput.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')) {
+      // Only fill the slug when empty: changing it would break the published URL
+      if (!slugInput.value) {
           const slug = titleInput.value
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/(^-|-$)+/g, '');

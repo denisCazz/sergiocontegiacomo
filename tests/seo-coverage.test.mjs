@@ -14,7 +14,8 @@ test('robots.txt allows CSS/JS and blocks only admin/api', () => {
   assert.match(robots, /Disallow:\s*\/admin/);
   assert.match(robots, /Disallow:\s*\/api/);
   assert.match(robots, /Sitemap:\s*https:\/\/www\.sergiocontegiacomo\.it\/sitemap-index\.xml/);
-  assert.match(robots, /Sitemap:\s*https:\/\/www\.sergiocontegiacomo\.it\/sitemap\.xml/);
+  // sitemap-index already points to sitemap.xml: listing both is redundant
+  assert.doesNotMatch(robots, /Sitemap:\s*https:\/\/www\.sergiocontegiacomo\.it\/sitemap\.xml/);
 });
 
 test('dynamic sitemap lists public pages and excludes admin', () => {

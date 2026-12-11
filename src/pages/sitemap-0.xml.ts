@@ -1,9 +1,7 @@
 import type { APIRoute } from 'astro';
-import { getSitemapUrls, urlsToUrlsetXml, SITEMAP_HEADERS } from '../lib/sitemap';
 
 export const prerender = false;
 
-export const GET: APIRoute = async () => {
-  const urls = await getSitemapUrls();
-  return new Response(urlsToUrlsetXml(urls), { headers: SITEMAP_HEADERS });
-};
+// Legacy URL from the old @astrojs/sitemap setup: keep it reachable for
+// crawlers that still have it, but point them at the single canonical sitemap.
+export const GET: APIRoute = ({ redirect }) => redirect('/sitemap.xml', 301);

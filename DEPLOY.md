@@ -36,7 +36,7 @@ psql "$DATABASE_URL" -f sql/schema.sql
 
 ```bash
 npm run build
-node ./dist/server/entry.mjs
+node ./server.mjs   # compressione, cache asset, header sicurezza, redirect apex→www
 ```
 
 Assicurati che l'app possa raggiungere Postgres (stessa VPS → `localhost` preferibile).

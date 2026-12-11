@@ -15,7 +15,8 @@ if (!slug) {
 const article = (await getArticleBySlug(slug)) as Article | null;
 
 if (!article) {
-  throw Astro.redirect('/blog');
+  // Unknown slug: real 404 page (throwing a redirect made Astro answer 500)
+  return new Response(null, { status: 404 });
 }
 
 const formattedDate = new Intl.DateTimeFormat('it-IT', {
@@ -74,6 +75,7 @@ const articleStructuredData = {
           <SectionHeading
             eyebrow={formattedDate}
             title={article.title}
+            as="h1"
             align="left"
           />
           

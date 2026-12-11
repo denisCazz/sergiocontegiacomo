@@ -136,3 +136,48 @@ export function unauthorizedResponse(message = 'Non autorizzato') {
 export function getAdminEmail(): string {
   return getAdminCredentials().email || 'admin';
 }
+
+// --- Login throttling -------------------------------------------------------
+// In-memory (single container): max LOGIN_MAX_FAILURES failed attempts per IP
+// in LOGIN_WINDOW_MS, then the IP is locked until the window expires.
+const LOGIN_MAX_FAILURES = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const loginFailures = new Map<string, { count: number; first: number }>();
+
+export function clientIp(request: Request): string {
+  return (
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip')?.trim() ||
+    'unknown'
+  );
+}
+
+/** Seconds until the IP may try again, or 0 when it is not locked. */
+export function loginRetryAfter(ip: string, now = Date.now()): number {
+  const entry = loginFailures.get(ip);
+  if (!entry) return 0;
+  if (now - entry.first > LOGIN_WINDOW_MS) {
+    loginFailures.delete(ip);
+    return 0;
+  }
+  if (entry.count < LOGIN_MAX_FAILURES) return 0;
+  return Math.ceil((entry.first + LOGIN_WINDOW_MS - now) / 1000);
+}
+
+export function recordLoginFailure(ip: string, now = Date.now()) {
+  const entry = loginFailures.get(ip);
+  if (!entry || now - entry.first > LOGIN_WINDOW_MS) {
+    loginFailures.set(ip, { count: 1, first: now });
+  } else {
+    entry.count += 1;
+  }
+  if (loginFailures.size > 5000) {
+    for (const [key, value] of loginFailures) {
+      if (now - value.first > LOGIN_WINDOW_MS) loginFailures.delete(key);
+    }
+  }
+}
+
+export function clearLoginFailures(ip: string) {
+  loginFailures.delete(ip);
+}

@@ -65,3 +65,21 @@ export function canonicalRedirectUrl(request: Request): string | null {
   const port = isLocalHost(nextHost) && url.port ? `:${url.port}` : '';
   return `${protocol}://${nextHost}${port}${nextPath}${url.search}`;
 }
+
+/**
+ * CSRF guard for state-changing requests: the browser-sent Origin (or Referer)
+ * must be this site. Astro's own `checkOrigin` is disabled because behind the
+ * proxy it compares against the internal URL; here we compare hostnames only.
+ */
+export function isTrustedOrigin(request: Request): boolean {
+  const source = request.headers.get('origin') || request.headers.get('referer');
+  if (!source) return false;
+  let sourceHost: string;
+  try {
+    sourceHost = new URL(source).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  const host = requestHost(request);
+  return sourceHost === PRODUCTION_HOST || sourceHost === APEX_HOST || sourceHost === host;
+}

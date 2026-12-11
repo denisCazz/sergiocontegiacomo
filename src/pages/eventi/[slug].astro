@@ -18,7 +18,8 @@ if (!slug) {
 const event = (await getEventBySlug(slug)) as EventItem | null;
 
 if (!event) {
-  throw Astro.redirect('/eventi');
+  // Unknown slug: real 404 page (throwing a redirect made Astro answer 500)
+  return new Response(null, { status: 404 });
 }
 
 const formattedDate = dayjs(event.date).locale('it').format('dddd DD MMMM YYYY');
@@ -80,6 +81,7 @@ const eventStructuredData = {
       <SectionHeading
         eyebrow={isPast ? 'Evento terminato' : 'Evento'}
         title={event.title}
+        as="h1"
         align="center"
       />
       {event.coverImage && (

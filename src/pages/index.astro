@@ -343,14 +343,16 @@ const testimonials: { quote: string; author: string; rating?: number }[] = dbTes
 					</div>
 				</div>
 
-				<div class="mt-8 flex items-center justify-center gap-4">
+				<div class="mt-8 flex min-w-0 items-center justify-center gap-4">
 					<button id="carousel-prev" aria-label="Precedente" class="group flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition duration-300 hover:border-brand-primary hover:bg-brand-primary hover:text-white dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
 						<svg class="h-5 w-5 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
 						</svg>
 					</button>
 
-					<div class="flex gap-2" id="carousel-dots">
+					<span id="carousel-counter" class="sm:hidden min-w-[4rem] text-center text-sm font-medium tabular-nums text-neutral-muted dark:text-neutral-400" aria-live="polite">1 / {testimonials.length}</span>
+
+					<div class="hidden min-w-0 flex-wrap justify-center gap-1 sm:flex" id="carousel-dots">
 						{testimonials.map((_, index) => (
 							<button
 								class="group p-2 focus:outline-none"
@@ -414,6 +416,7 @@ const testimonials: { quote: string; author: string; rating?: number }[] = dbTes
 			const nextBtn = document.getElementById('carousel-next');
 			const dotsContainer = document.getElementById('carousel-dots');
 			const dots = dotsContainer?.querySelectorAll('button');
+			const counter = document.getElementById('carousel-counter');
 			
 			if (!track || !prevBtn || !nextBtn || !dots) return;
 			
@@ -435,6 +438,7 @@ const testimonials: { quote: string; author: string; rating?: number }[] = dbTes
 				
 				// Calculate max navigable index
 				const maxIndex = Math.max(0, totalSlides - slidesPerView);
+				if (counter) counter.textContent = `${currentIndex + 1} / ${maxIndex + 1}`;
 				
 				// Update dots - hide those beyond maxIndex
 				dots.forEach((dotBtn, index) => {

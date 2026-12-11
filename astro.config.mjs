@@ -10,7 +10,8 @@ export default defineConfig({
     site: productionSite,
     trailingSlash: 'never',
     output: 'server',
-    // CSRF origin check (Astro 5) blocks multipart POST if Origin ≠ site; common behind proxy or www/apex.
+    // Astro's CSRF check compares Origin with the internal (proxied) URL and blocks
+    // legit requests: an explicit hostname-based check lives in src/middleware.ts.
     security: { checkOrigin: false },
     adapter: node({ mode: 'standalone' }),
     // Tailwind gira via PostCSS (postcss.config.cjs + @tailwind in src/styles/base.css)
