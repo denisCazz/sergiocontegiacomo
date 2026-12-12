@@ -5,6 +5,7 @@ import { sendSiteEmail, isValidEmail } from '../../lib/resendSite';
 import { siteConfig } from '../../lib/config';
 import { wrapSiteTransactionalEmail } from '../../lib/emailLayout';
 import { sendTelegramAlert, escapeTelegramHtml } from '../../lib/telegram';
+import { checkSubmission, logBlocked } from '../../lib/spamGuard';
 
 function escapeHtml(s: string): string {
   return s
@@ -14,7 +15,7 @@ function escapeHtml(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-export async function POST({ request }: { request: Request }) {
+export async function POST({ request, clientAddress }: { request: Request; clientAddress?: string }) {
   try {
     const payload = await request.json();
 
@@ -64,6 +65,27 @@ export async function POST({ request }: { request: Request }) {
         status: 400,
         headers: { 'Content-Type': 'application/json' },
       });
+    }
+
+    const guard = checkSubmission({
+      request,
+      clientAddress,
+      timestamp: payload?._ts,
+      email,
+      name: fullName,
+      texts: [messaggio],
+    });
+    if (!guard.ok) {
+      logBlocked('contact', guard, email);
+      return guard.rateLimited
+        ? new Response(JSON.stringify({ success: false, message: 'Troppi tentativi. Riprova più tardi.' }), {
+            status: 429,
+            headers: { 'Content-Type': 'application/json' },
+          })
+        : new Response(JSON.stringify({ success: true }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
     }
 
     const userMessage = messaggio?.slice(0, 5000) || '';

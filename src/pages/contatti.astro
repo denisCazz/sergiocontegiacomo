@@ -426,6 +426,9 @@ const contactChannels = [
       if (target instanceof HTMLInputElement && target.name === 'tipo') applyType(target.value);
     });
 
+    // Momento di caricamento: il server scarta gli invii fatti in meno di 3 secondi (bot)
+    const loadedAt = Date.now();
+
     contactForm?.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!(contactForm instanceof HTMLFormElement)) return;
@@ -435,7 +438,7 @@ const contactChannels = [
       if (submitBtn instanceof HTMLButtonElement) submitBtn.disabled = true;
       if (submitLabel) submitLabel.textContent = 'Invio in corso...';
 
-      const data = Object.fromEntries(new FormData(contactForm));
+      const data = { ...Object.fromEntries(new FormData(contactForm)), _ts: loadedAt };
       if (data.tipo !== 'call') {
         delete data.modalita;
         delete data.giorno;

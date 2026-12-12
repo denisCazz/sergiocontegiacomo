@@ -4,6 +4,7 @@ import { subscribeNewsletter } from '../../lib/leads';
 import { sendSiteEmail, isValidEmail } from '../../lib/resendSite';
 import { siteConfig } from '../../lib/config';
 import { wrapSiteTransactionalEmail } from '../../lib/emailLayout';
+import { checkSubmission, logBlocked } from '../../lib/spamGuard';
 
 function getString(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
@@ -19,7 +20,16 @@ function escapeHtml(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-export async function POST({ request }: { request: Request }) {
+const OK_MESSAGE = 'Grazie! Controlla la posta per la conferma di iscrizione.';
+
+function okResponse() {
+  return new Response(JSON.stringify({ success: true, message: OK_MESSAGE }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+export async function POST({ request, clientAddress }: { request: Request; clientAddress?: string }) {
   try {
     const payload = await request.json().catch(() => ({}));
 
@@ -58,6 +68,24 @@ export async function POST({ request }: { request: Request }) {
       });
     }
 
+    const guard = checkSubmission({
+      request,
+      clientAddress,
+      timestamp: (payload as Record<string, unknown>)?._ts,
+      email,
+      name: [nome, cognome].filter(Boolean).join(' '),
+    });
+    if (!guard.ok) {
+      logBlocked('newsletter', guard, email);
+      if (guard.rateLimited) {
+        return new Response(
+          JSON.stringify({ success: false, message: 'Troppi tentativi. Riprova più tardi.' }),
+          { status: 429, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      return okResponse();
+    }
+
     let created = false;
     try {
       const saved = await subscribeNewsletter({
@@ -73,6 +101,10 @@ export async function POST({ request }: { request: Request }) {
         headers: { 'Content-Type': 'application/json' },
       });
     }
+
+    // Email già iscritta: nessuna nuova email, altrimenti chiunque (o un bot) può
+    // riempire di conferme la casella di qualcun altro reinviando lo stesso indirizzo.
+    if (!created) return okResponse();
 
     const staffEmail =
       import.meta.env.PUBLIC_EVENT_EMAIL?.toString().trim() || siteConfig.contactEmail;
@@ -141,16 +173,7 @@ export async function POST({ request }: { request: Request }) {
       console.warn('[newsletter] Resend (notifica staff):', staffRes.error);
     }
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        message: 'Grazie! Controlla la posta per la conferma di iscrizione.',
-      }),
-      {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      },
-    );
+    return okResponse();
   } catch (error) {
     console.error('[newsletter] errore generale', error);
     return new Response(JSON.stringify({ success: false, message: 'Errore inatteso' }), {
