@@ -138,6 +138,8 @@ import { siteConfig } from '../lib/config';
     const newsletterForm = document.querySelector('[data-newsletter]');
     const feedback = document.querySelector('[data-feedback]');
     const endpoint = newsletterForm?.getAttribute?.('data-endpoint') || '/api/newsletter';
+    // Momento di caricamento: il server scarta gli invii fatti in meno di 3 secondi (bot)
+    const loadedAt = Date.now();
 
     document.querySelectorAll('[data-cookie-settings]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -161,7 +163,7 @@ import { siteConfig } from '../lib/config';
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ email, company }),
+          body: JSON.stringify({ email, company, _ts: loadedAt }),
         });
 
         const json = await res.json().catch(() => ({}));
