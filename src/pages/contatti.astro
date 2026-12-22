@@ -14,12 +14,12 @@ const contactChannels = [
   {
     label: 'Telefono',
     value: `Tel. ${siteConfig.phone}`,
-    href: `tel:${siteConfig.phone.replace(/\s+/g, '')}`,
+    href: `tel:+39${siteConfig.phone.replace(/\s+/g, '')}`,
   },
   {
     label: 'Cellulare',
     value: `Cell. ${siteConfig.mobilePhone}`,
-    href: `tel:${siteConfig.mobilePhone.replace(/\s+/g, '')}`,
+    href: `tel:+39${siteConfig.mobilePhone.replace(/\s+/g, '')}`,
   },
   {
     label: 'LinkedIn',
@@ -60,7 +60,7 @@ const contactChannels = [
         <!-- Quick actions -->
         <div class="flex flex-wrap gap-3">
           <a
-            href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
+            href={`tel:+39${siteConfig.phone.replace(/\s+/g, '')}`}
             data-track-event="phone_click"
             data-track-location="contatti_hero"
             class="inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-white font-semibold shadow-lg shadow-brand-primary/30 hover:bg-brand-light hover:scale-105 transition duration-300"
@@ -259,11 +259,11 @@ const contactChannels = [
               </div>
               <div class="min-w-0">
                 <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-0.5">Email</p>
-                <p class="text-sm font-medium text-neutral-900 dark:text-white truncate">{siteConfig.contactEmail}</p>
+                <p class="text-sm font-medium text-neutral-900 dark:text-white [overflow-wrap:anywhere]">{siteConfig.contactEmail.split('@')[0]}@<wbr />{siteConfig.contactEmail.split('@')[1]}</p>
               </div>
             </a>
             
-            <a href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`} data-track-event="phone_click" data-track-location="contatti_cards" class="group flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-4 hover:border-brand-primary/50 hover:shadow-lg transition-all dark:border-neutral-800 dark:bg-neutral-900">
+            <a href={`tel:+39${siteConfig.phone.replace(/\s+/g, '')}`} data-track-event="phone_click" data-track-location="contatti_cards" class="group flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-4 hover:border-brand-primary/50 hover:shadow-lg transition-all dark:border-neutral-800 dark:bg-neutral-900">
               <div class="h-12 w-12 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -275,7 +275,7 @@ const contactChannels = [
               </div>
             </a>
             
-            <a href={`tel:${siteConfig.mobilePhone.replace(/\s+/g, '')}`} data-track-event="phone_click" data-track-location="contatti_cards" class="group flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-4 hover:border-brand-primary/50 hover:shadow-lg transition-all dark:border-neutral-800 dark:bg-neutral-900">
+            <a href={`tel:+39${siteConfig.mobilePhone.replace(/\s+/g, '')}`} data-track-event="phone_click" data-track-location="contatti_cards" class="group flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-4 hover:border-brand-primary/50 hover:shadow-lg transition-all dark:border-neutral-800 dark:bg-neutral-900">
               <div class="h-12 w-12 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />

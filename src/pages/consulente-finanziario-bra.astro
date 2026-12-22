@@ -298,8 +298,8 @@ const structuredData = {
             <Image
               src={ritratto}
               alt="Sergio Contegiacomo, consulente finanziario e patrimoniale a Bra"
-              widths={[480, 720, 960]}
-              sizes="(max-width: 1024px) 100vw, 480px"
+              widths={[480, 720, 960, 1440, 1920]}
+              sizes="(max-width: 1024px) 150vw, 900px"
               class="w-full h-full object-cover"
               loading="eager"
               fetchpriority="high"
@@ -395,7 +395,7 @@ const structuredData = {
           <Image
             src={studio}
             alt="Studio di consulenza a Bra"
-            widths={[640, 960]}
+            widths={[640, 960, 1440]}
             sizes="(max-width: 1024px) 100vw, 560px"
             class="w-full h-full object-cover aspect-[4/3]"
             loading="lazy"
@@ -424,10 +424,10 @@ const structuredData = {
             <p class="text-lg font-medium text-neutral-text dark:text-white">{siteConfig.address}</p>
           </div>
           <div class="space-y-3 text-neutral-muted dark:text-neutral-300">
-            <a href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`} class="block hover:text-brand-primary transition">
+            <a href={`tel:+39${siteConfig.phone.replace(/\s+/g, '')}`} class="block hover:text-brand-primary transition">
               Tel. {siteConfig.phone}
             </a>
-            <a href={`tel:${siteConfig.mobilePhone.replace(/\s+/g, '')}`} class="block hover:text-brand-primary transition">
+            <a href={`tel:+39${siteConfig.mobilePhone.replace(/\s+/g, '')}`} class="block hover:text-brand-primary transition">
               Cell. {siteConfig.mobilePhone}
             </a>
             <a href={`mailto:${siteConfig.contactEmail}`} class="block hover:text-brand-primary transition">

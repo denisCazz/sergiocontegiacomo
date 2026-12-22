@@ -22,7 +22,7 @@ export const prerender = true;
           <strong>{siteConfig.name}</strong><br />
           Indirizzo: {siteConfig.address}<br />
           Email: <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a><br />
-          Telefono: <a href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}>{siteConfig.phone}</a>
+          Telefono: <a href={`tel:+39${siteConfig.phone.replace(/\s+/g, '')}`}>{siteConfig.phone}</a>
         </p>
 
         <h2>Tipologie di dati trattati</h2>

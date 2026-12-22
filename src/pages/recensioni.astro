@@ -62,17 +62,17 @@ const testimonials = await getAllTestimonials(true);
 
           {testimonials.length > 3 && (
             <div class="mt-8 flex items-center justify-center gap-4">
-              <button id="rev-prev" aria-label="Precedente" class="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition hover:border-brand-primary hover:bg-brand-primary hover:text-white dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+              <button id="rev-prev" aria-label="Precedente" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition hover:border-brand-primary hover:bg-brand-primary hover:text-white dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
               </button>
-              <div class="flex gap-2" id="rev-dots">
+              <div class="flex min-w-0 flex-wrap justify-center gap-x-2" id="rev-dots">
                 {testimonials.map((_, i) => (
                   <button class="p-1.5 focus:outline-none" data-rdot={i} aria-label={`Slide ${i + 1}`}>
                     <span class={`block h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-6 bg-brand-primary' : 'w-2 bg-neutral-300 hover:bg-neutral-400 dark:bg-neutral-600'}`}></span>
                   </button>
                 ))}
               </div>
-              <button id="rev-next" aria-label="Successiva" class="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition hover:border-brand-primary hover:bg-brand-primary hover:text-white dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+              <button id="rev-next" aria-label="Successiva" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition hover:border-brand-primary hover:bg-brand-primary hover:text-white dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>

@@ -47,21 +47,23 @@ const { eyebrow, title, description, primaryCta, secondaryCta, stats = [] } = As
     })();
   </script>
 
-  <div class="hero-pin relative lg:sticky lg:top-0 lg:h-svh lg:overflow-hidden">
+  <div class="hero-pin relative lg:sticky lg:top-[81px] lg:h-[calc(100svh-81px)] lg:overflow-hidden">
     <div class="relative h-[30vh] min-h-[200px] sm:h-[42vh] lg:absolute lg:inset-y-0 lg:left-[42%] lg:right-0 lg:h-auto lg:min-h-0">
       <img
         src="/sergio-hero.avif"
+        srcset="/sergio-hero.avif 1400w, /sergio-hero-2400.avif 2400w"
+        sizes="(min-width: 1024px) 58vw, 100vw"
         alt="Sergio Contegiacomo - Consulente Patrimoniale e Coach Finanziario"
         width="1400"
         height="1310"
         fetchpriority="high"
-        decoding="async"
+        decoding="sync"
         class="hero-photo h-full w-full object-cover object-[center_22%]"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-neutral-base via-transparent to-transparent lg:bg-gradient-to-r lg:from-neutral-base lg:via-neutral-base/25 lg:to-transparent dark:from-neutral-950 dark:lg:from-neutral-950 dark:lg:via-neutral-950/35"></div>
     </div>
 
-    <div class="relative z-10 mx-auto flex max-w-6xl flex-col justify-center px-4 pb-12 pt-8 sm:px-6 lg:h-svh lg:pb-16 lg:pt-24">
+    <div class="relative z-10 mx-auto flex max-w-6xl flex-col justify-center px-4 pb-12 pt-8 sm:px-6 lg:h-full lg:py-8">
       <div class="max-w-xl lg:max-w-[28rem]">
         {eyebrow && (
           <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-accent/40 bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary shadow-sm backdrop-blur dark:border-brand-accent/30 dark:bg-neutral-900/80 dark:text-brand-light">
@@ -176,6 +178,20 @@ const { eyebrow, title, description, primaryCta, secondaryCta, stats = [] } = As
     opacity: clamp(0, 1 - var(--p) * 3.2, 1);
   }
 
+  /* Short laptop screens: the text is taller than the viewport, so don't pin and clip it */
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .hero-stage {
+      height: auto !important;
+      --p: 1 !important;
+    }
+
+    .hero-pin {
+      position: relative !important;
+      top: 0 !important;
+      height: auto !important;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-stage {
       height: auto !important;
@@ -184,6 +200,7 @@ const { eyebrow, title, description, primaryCta, secondaryCta, stats = [] } = As
 
     .hero-pin {
       position: relative !important;
+      top: 0 !important;
       height: auto !important;
       overflow: visible !important;
     }

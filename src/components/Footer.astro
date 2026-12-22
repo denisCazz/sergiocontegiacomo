@@ -23,8 +23,8 @@ import { siteConfig } from '../lib/config';
       <p class="text-sm font-semibold text-neutral-text uppercase tracking-[0.2em] dark:text-white">Studio</p>
       <p class="text-neutral-muted leading-relaxed dark:text-neutral-300">
         {siteConfig.address}<br />
-        <a href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`} class="block py-2 min-h-[44px] flex items-center hover:text-brand-primary transition underline decoration-transparent hover:decoration-brand-primary">Tel. {siteConfig.phone}</a>
-        <a href={`tel:${siteConfig.mobilePhone.replace(/\s+/g, '')}`} class="block py-2 min-h-[44px] flex items-center hover:text-brand-primary transition underline decoration-transparent hover:decoration-brand-primary">Cell. {siteConfig.mobilePhone}</a>
+        <a href={`tel:+39${siteConfig.phone.replace(/\s+/g, '')}`} class="block py-2 min-h-[44px] flex items-center hover:text-brand-primary transition underline decoration-transparent hover:decoration-brand-primary">Tel. {siteConfig.phone}</a>
+        <a href={`tel:+39${siteConfig.mobilePhone.replace(/\s+/g, '')}`} class="block py-2 min-h-[44px] flex items-center hover:text-brand-primary transition underline decoration-transparent hover:decoration-brand-primary">Cell. {siteConfig.mobilePhone}</a>
         <a href={`mailto:${siteConfig.contactEmail}`} class="block py-2 min-h-[44px] flex items-center hover:text-brand-primary transition underline decoration-transparent hover:decoration-brand-primary">{siteConfig.contactEmail}</a>
       </p>
     </div>
